@@ -1,0 +1,142 @@
+﻿@using Azure.Core
+@model IEnumerable<WebSitePetCare.Models.Product>
+@inject IHttpContextAccessor HttpContextAccessor
+
+
+@{
+    var query = HttpContextAccessor.HttpContext.Request.Query["searchString"];
+}
+
+@{
+    ViewData["Title"] = "Cửa hàng";
+    var currentBrand = ViewBag.CurrentBrand as string;
+    var currentCategory = ViewBag.CurrentCategory as int?;
+}
+
+<div class="row">
+    <!-- BỘ LỌC BÊN TRÁI -->
+    <div class="col-md-3">
+        <form asp-action="Store" method="get">
+            <h5 class="mb-3">🔎 Tìm kiếm</h5>
+            <input type="text"
+                   name="searchString"
+                   class="form-control mb-3 shadow-sm"
+                   placeholder="Nhập tên hoặc thương hiệu..."
+                   value="@ViewData["CurrentFilter"]" />
+
+            <h5 class="mt-4">📦 Loại sản phẩm</h5>
+            <div style="max-height: 200px; overflow-y: auto; padding-right: 5px;">
+
+                @foreach (var category in ViewBag.Categories)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="categoryFilter"
+                               value="@category.Id"
+                        @(category.Id == currentCategory ? "checked" : "") />
+                        <label class="form-check-label">@category.Name</label>
+                    </div>
+                }
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="categoryFilter" value="" @(currentCategory == null ? "checked" : "") />
+                    <label class="form-check-label">Tất cả</label>
+                </div>
+            </div>
+
+
+            <h5 class="mt-4">🏷️ Thương hiệu</h5>
+            <div style="max-height: 200px; overflow-y: auto; padding-right: 5px;">
+                @foreach (var brand in ViewBag.Brands)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="brandFilter"
+                               value="@brand"
+                        @(brand == currentBrand ? "checked" : "") />
+                        <label class="form-check-label">@brand</label>
+                    </div>
+                }
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="brandFilter" value="" @(string.IsNullOrEmpty(currentBrand) ? "checked" : "") />
+                    <label class="form-check-label">Tất cả</label>
+                </div>
+            </div>
+
+
+            <button type="submit" class="btn btn-primary mt-4 w-100 rounded-pill">Lọc sản phẩm</button>
+        </form>
+    </div>
+
+    <!-- DANH SÁCH SẢN PHẨM BÊN PHẢI -->
+    <div class="col-md-9">
+        <form asp-action="Store" method="get" class="d-flex align-items-center mb-3">
+            <input type="hidden" name="searchString" value="@ViewData["CurrentFilter"]" />
+            <input type="hidden" name="categoryFilter" value="@ViewBag.CurrentCategory" />
+            <input type="hidden" name="brandFilter" value="@ViewBag.CurrentBrand" />
+
+            <label class="me-2">Hiển thị:</label>
+            <select name="pageSize" onchange="this.form.submit()" class="form-select w-auto me-4">
+                @{
+                    int selectedSize = ViewBag.PageSize ?? 10;
+                    int[] sizes = new int[] { 10, 15, 20, 25, 30, 50 };
+                }
+                @foreach (var size in sizes)
+                {
+                    <option value="@size" selected="@(size == selectedSize ? "selected" : null)">@size</option>
+                }
+            </select>
+            <label class="me-2">Sắp xếp theo:</label>
+            <select name="sortOrder" onchange="this.form.submit()" class="form-select w-auto me-4">
+                <option value="">-- Mặc định --</option>
+                <option value="price_asc" selected="@(Context.Request.Query["sortOrder"] == "price_asc" ? "selected" : null)">Giá tăng dần</option>
+                <option value="price_desc" selected="@(Context.Request.Query["sortOrder"] == "price_desc" ? "selected" : null)">Giá giảm dần</option>
+                <option value="name_asc" selected="@(Context.Request.Query["sortOrder"] == "name_asc" ? "selected" : null)">Tên A-Z</option>
+                <option value="name_desc" selected="@(Context.Request.Query["sortOrder"] == "name_desc" ? "selected" : null)">Tên Z-A</option>
+            </select>
+        </form>
+
+        <h2 class="mb-4">Sản phẩm</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @if (!Model.Any())
+            {
+                <div class="col-12">
+                    <div class="alert alert-warning text-center">Không tìm thấy sản phẩm phù hợp.</div>
+                </div>
+            }
+            else
+            {
+                foreach (var item in Model)
+                {
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm product-card position-relative" style="transition: box-shadow .3s;">
+                            <div class="position-relative">
+                                <img src="@item.ImageUrl" class="card-img-top rounded-top" alt="@item.Name" style="height: 200px; object-fit: contain; background: #f8f9fa;" />
+                                <button class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow-sm" title="Yêu thích">
+                                    <i class="fas fa-heart text-danger"></i>
+                                </button>
+                            </div>
+                            <div class="card-body text-center">
+                                <h6 class="fw-bold text-primary mb-1" style="font-size:1rem;">@item.Brand</h6>
+                                <div class="small text-muted mb-1" style="min-height:36px;">@item.Name</div>
+                                <div class="fw-bold text-danger mb-2" style="font-size:1.1rem;">@string.Format("{0:N0}₫", item.Price)</div>
+                                <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@item.Id" class="btn btn-success btn-sm rounded-pill w-100 fw-semibold mt-2 mb-2">
+                                    🛒 Thêm vào giỏ
+                                </a>
+                                <a class="btn btn-outline-info btn-sm rounded-pill w-100 fw-semibold" href="@Url.Action("Details", "Products", new { id = item.Id })">
+                                    <i class="bi bi-eye"></i> Xem thông tin
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    @section Scripts {
+        <script>
+            // Card hover effect
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.addEventListener('mouseenter', () => card.classList.add('shadow-lg'));
+                card.addEventListener('mouseleave', () => card.classList.remove('shadow-lg'));
+            });
+        </script>
+    }

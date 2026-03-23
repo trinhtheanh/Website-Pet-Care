@@ -1,0 +1,39 @@
+﻿@model IEnumerable<WebSitePetCare.Models.Product>
+@{
+    Layout = "_AdminLayout";
+}
+
+<h2 class="text-center">Quản lý sản phẩm</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">Thêm sản phẩm</a>
+<a asp-controller="ProductCategories" asp-action="Index" class="btn btn-success mb-3">Thêm loại</a>
+
+<table class="table table-bordered text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>Hình ảnh</th>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Tồn kho</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td><img src="@product.ImageUrl" width="80" /></td>
+                <td>@product.Name</td>
+                <td>@product.Price.ToString("n0") ₫</td>
+                <td>@product.Stock</td>
+              
+                <td>
+                    <a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-sm btn-primary">Sửa</a>
+                    <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-sm btn-danger">Xem</a>
+                    <a asp-action="Delete" asp-route-id="@product.Id" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Bạn có chắc muốn xóa không?')">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

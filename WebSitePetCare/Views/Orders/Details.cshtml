@@ -1,0 +1,681 @@
+﻿@model WebSitePetCare.Models.Order
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="order-details-container">
+    <!-- Header Section -->
+    <div class="order-header">
+        <div class="header-content">
+            <div class="order-title-section">
+                <h1 class="page-title">
+                    <i class="fas fa-receipt me-3"></i>
+                    Chi tiết đơn hàng
+                </h1>
+                <div class="order-id">
+                    <span class="order-label">Mã đơn hàng:</span>
+                    <span class="order-number">#@Model.Id</span>
+                </div>
+            </div>
+       
+        </div>
+        <div class="order-date">
+            <i class="fas fa-calendar-alt me-2"></i>
+            <span>@Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</span>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="order-content-grid">
+        <!-- Customer Information Card -->
+        <div class="info-card customer-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-user me-2"></i>
+                    Thông tin khách hàng
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Tên khách hàng</span>
+                        <span class="info-value">@Model.CustomerName</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Số điện thoại</span>
+                        <span class="info-value">@Model.Phone</span>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.Note))
+                {
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-sticky-note"></i>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-label">Ghi chú</span>
+                            <span class="info-value">@Model.Note</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Shipping Information Card -->
+        <div class="info-card shipping-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-shipping-fast me-2"></i>
+                    Thông tin giao hàng
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Địa chỉ</span>
+                        <span class="info-value">@Model.Address</span>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.Ward))
+                {
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-pin"></i>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-label">Phường/Xã</span>
+                            <span class="info-value">@Model.Ward</span>
+                        </div>
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.District))
+                {
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-city"></i>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-label">Quận/Huyện</span>
+                            <span class="info-value">@Model.District</span>
+                        </div>
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.Province))
+                {
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-globe-asia"></i>
+                        </div>
+                        <div class="info-content">
+                            <span class="info-label">Tỉnh/Thành phố</span>
+                            <span class="info-value">@Model.Province</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Payment Information Card -->
+        <div class="info-card payment-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-credit-card me-2"></i>
+                    Thông tin thanh toán
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Phương thức thanh toán</span>
+                        <span class="info-value payment-method">@Model.PaymentMethod</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Tổng tiền</span>
+                        <span class="info-value total-amount">@Model.Items.Sum(x => x.Price * x.Quantity).ToString("N0") ₫</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Table -->
+    <div class="products-section" data-aos="fade-up" data-aos-delay="400">
+        <div class="section-header">
+            <h3 class="section-title">
+                <i class="fas fa-shopping-bag me-2"></i>
+                Sản phẩm đã mua
+            </h3>
+            <div class="products-count">
+                <span>@Model.Items.Count() sản phẩm</span>
+            </div>
+        </div>
+
+        <div class="products-table-container">
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr class="product-row">
+                            <td class="product-info">
+                                <div class="product-details">
+                                    <div class="product-image">
+                                        <i class="fas fa-box"></i>
+                                    </div>
+                                    <div class="product-text">
+                                        <span class="product-name">@item.Product.Name</span>
+                                        <span class="product-code">SKU: #@item.Product.Id</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="quantity-cell">
+                                <span class="quantity-badge">@item.Quantity</span>
+                            </td>
+                            <td class="price-cell">
+                                <span class="price">@item.Price.ToString("N0") ₫</span>
+                            </td>
+                            <td class="total-cell">
+                                <span class="total">@((item.Price * item.Quantity).ToString("N0")) ₫</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="3" class="total-label">
+                            <strong>Tổng cộng:</strong>
+                        </td>
+                        <td class="grand-total">
+                            <strong>@Model.Items.Sum(x => x.Price * x.Quantity).ToString("N0") ₫</strong>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons" data-aos="fade-up" data-aos-delay="500">
+        <a href="/Orders/Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>
+            Quay lại danh sách
+        </a>
+        <button class="btn btn-primary" onclick="window.print()">
+            <i class="fas fa-print me-2"></i>
+            In đơn hàng
+        </button>
+        <button class="btn btn-success">
+            <i class="fas fa-edit me-2"></i>
+            Cập nhật trạng thái
+        </button>
+    </div>
+</div>
+
+<style>
+    .order-details-container {
+        padding: 2rem;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+    }
+
+    /* Header Styles */
+    .order-header {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .order-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+
+    .header-content {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .order-id {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .order-label {
+        font-size: 0.9rem;
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    .order-number {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2d3748;
+    }
+
+    .order-status {
+        margin-left: auto;
+    }
+
+    .status-badge {
+        padding: 0.75rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-processing { background: #dbeafe; color: #1e40af; }
+    .status-completed { background: #d1fae5; color: #065f46; }
+    .status-cancelled { background: #fee2e2; color: #991b1b; }
+
+    .order-date {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Content Grid */
+    .order-content-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    /* Info Cards */
+    .info-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .card-header {
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid #e2e8f0;
+        position: relative;
+    }
+
+    .customer-card .card-header { background: linear-gradient(135deg, #667eea20, #764ba220); }
+    .shipping-card .card-header { background: linear-gradient(135deg, #4facfe20, #00f2fe20); }
+    .payment-card .card-header { background: linear-gradient(135deg, #43e97b20, #38f9d720); }
+
+    .card-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .card-body {
+        padding: 2rem;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background: #f8fafc;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .info-item:hover {
+        background: #e2e8f0;
+        transform: translateX(5px);
+    }
+
+    .info-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .info-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+    .info-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .info-label {
+        font-size: 0.9rem;
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    .info-value {
+        font-size: 1rem;
+        color: #2d3748;
+        font-weight: 600;
+    }
+
+    .payment-method {
+        background: linear-gradient(135deg, #43e97b, #38f9d7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+    }
+
+    .total-amount {
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+
+    /* Products Section */
+    .products-section {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+
+    .section-header {
+        padding: 2rem;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(135deg, #fa709a20, #fee14020);
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .products-count {
+        background: linear-gradient(135deg, #fa709a, #fee140);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    /* Products Table */
+    .products-table-container {
+        overflow-x: auto;
+    }
+
+    .products-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .products-table th {
+        background: #f8fafc;
+        padding: 1.5rem;
+        text-align: left;
+        font-weight: 600;
+        color: #4a5568;
+        border-bottom: 2px solid #e2e8f0;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .product-row {
+        transition: all 0.3s ease;
+    }
+
+    .product-row:hover {
+        background: #f8fafc;
+    }
+
+    .products-table td {
+        padding: 1.5rem;
+        border-bottom: 1px solid #e2e8f0;
+        vertical-align: middle;
+    }
+
+    .product-info {
+        min-width: 250px;
+    }
+
+    .product-details {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .product-image {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+    }
+
+    .product-text {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .product-name {
+        font-weight: 600;
+        color: #2d3748;
+        font-size: 1rem;
+    }
+
+    .product-code {
+        font-size: 0.8rem;
+        color: #64748b;
+    }
+
+    .quantity-badge {
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .price, .total {
+        font-weight: 600;
+        color: #2d3748;
+        font-size: 1rem;
+    }
+
+    .total-row {
+        background: #f8fafc;
+        font-size: 1.1rem;
+    }
+
+    .total-row td {
+        padding: 2rem 1.5rem;
+        border-top: 2px solid #e2e8f0;
+    }
+
+    .grand-total {
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-size: 1.3rem;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        font-size: 1rem;
+    }
+
+    .btn-secondary {
+        background: #e2e8f0;
+        color: #4a5568;
+    }
+
+    .btn-secondary:hover {
+        background: #cbd5e0;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-success {
+        background: linear-gradient(135deg, #43e97b, #38f9d7);
+        color: white;
+    }
+
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(67, 233, 123, 0.3);
+    }
+
+</style>
+
+@section Scripts {
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Enhanced hover effects for table rows
+        document.querySelectorAll('.product-row').forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.01)';
+                this.style.zIndex = '10';
+            });
+
+            row.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+                this.style.zIndex = '1';
+            });
+        });
+
+        // Smooth scroll for back button
+        document.querySelector('.btn-secondary')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.history.back();
+        });
+    </script>
+}

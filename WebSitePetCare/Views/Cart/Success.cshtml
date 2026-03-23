@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-4 p-4 text-center animate__animated animate__fadeInDown">
+                <div class="mb-4">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-gradient" style="width:90px;height:90px;">
+                        <i class="fas fa-check-circle fa-4x text-white"></i>
+                    </div>
+                </div>
+                <h2 class="fw-bold text-success mb-3">Đặt hàng thành công!</h2>
+                <p class="lead text-secondary mb-4">
+                    Cảm ơn bạn đã tin tưởng PetCare.<br />
+                    Đơn hàng của bạn đã được ghi nhận và sẽ được xử lý trong thời gian sớm nhất.
+                </p>
+                <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+                    <a href="/" class="btn btn-primary btn-lg rounded-pill px-4 fw-bold">
+                        <i class="fas fa-home me-2"></i> Về trang chủ
+                    </a>
+                    <a href="/CustomerOrders/MyOrders" class="btn btn-outline-success btn-lg rounded-pill px-4 fw-bold">
+                        <i class="fas fa-receipt me-2"></i> Xem đơn hàng
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Thêm hiệu ứng animate.css nếu muốn -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />

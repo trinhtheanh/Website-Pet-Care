@@ -1,0 +1,688 @@
+﻿@model WebSitePetCare.Models.Order
+
+<style>
+    /* Order Details Page Styles */
+    .order-details-page {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+    .order-header {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        color: white;
+        border-radius: 25px 25px 0 0;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .order-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+            z-index: 1;
+        }
+
+    .order-header-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .order-title {
+        font-size: 2rem;
+        font-weight: 800;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .order-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(10px);
+    }
+
+        .order-icon i {
+            font-size: 1.5rem;
+        }
+
+    .status-badge {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 1rem;
+        box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    
+
+    .order-card {
+        background: white;
+        border-radius: 0 0 25px 25px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        border: none;
+    }
+
+    .order-body {
+        padding: 2.5rem;
+    }
+
+    .info-section {
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(29, 78, 216, 0.02) 100%);
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border-left: 4px solid #3b82f6;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+
+    .info-column {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+    }
+
+        .info-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-left-color: #3b82f6;
+        }
+
+    .info-icon {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        flex-shrink: 0;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+
+    .info-content {
+        flex: 1;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #6b7280;
+        font-size: 0.9rem;
+        display: block;
+        margin-bottom: 0.25rem;
+    }
+
+    .info-value {
+        font-weight: 700;
+        color: #1f2937;
+        font-size: 1.1rem;
+        line-height: 1.4;
+    }
+
+    .products-section {
+        margin-top: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #1f2937;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 30px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            border-radius: 2px;
+        }
+
+    .products-table {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .table {
+        margin: 0;
+        border: none;
+    }
+
+        .table thead th {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: none;
+            padding: 1.5rem 1rem;
+            font-weight: 700;
+            color: #374151;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .table tbody td {
+            padding: 1.5rem 1rem;
+            border: none;
+            border-bottom: 1px solid #f3f4f6;
+            vertical-align: middle;
+        }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+            .table tbody tr:hover {
+                background: rgba(59, 130, 246, 0.02);
+                transform: scale(1.01);
+            }
+
+    .product-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .product-image {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        object-fit: cover;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-details h6 {
+        font-weight: 700;
+        color: #1f2937;
+        margin: 0 0 0.25rem 0;
+        font-size: 1rem;
+    }
+
+    .product-details small {
+        color: #6b7280;
+        font-size: 0.85rem;
+    }
+
+    .quantity-badge {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+    }
+
+    .price-cell {
+        font-weight: 700;
+        color: #1f2937;
+        font-size: 1.1rem;
+    }
+
+    .total-cell {
+        font-weight: 800;
+        color: #059669;
+        font-size: 1.2rem;
+    }
+
+    .table tfoot th {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        padding: 1.5rem 1rem;
+        border: none;
+        font-weight: 800;
+        font-size: 1.1rem;
+    }
+
+    .grand-total {
+        font-size: 1.5rem !important;
+        font-weight: 900 !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .order-footer {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        padding: 2rem;
+        border-radius: 0 0 25px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-custom {
+        padding: 0.75rem 2rem;
+        border-radius: 25px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+
+    .btn-back {
+        background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+        color: white;
+        box-shadow: 0 8px 25px rgba(107, 114, 128, 0.3);
+    }
+
+        .btn-back:hover {
+            background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(107, 114, 128, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+    .btn-print {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        color: white;
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+    }
+
+        .btn-print:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+    .btn-download {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+    }
+
+        .btn-download:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(16, 185, 129, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+    .order-summary {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.05) 100%);
+        border-radius: 15px;
+        padding: 1.5rem;
+        border-left: 4px solid #10b981;
+    }
+
+    .summary-text {
+        color: #047857;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+ 
+
+ 
+
+  
+</style>
+
+<div class="order-details-page">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Order Header -->
+                <div class="order-header">
+                    <div class="order-header-content">
+                        <div class="order-title">
+                            <div class="order-icon">
+                                <i class="fas fa-receipt"></i>
+                            </div>
+                            Chi tiết đơn hàng #@Model.Id
+                        </div>
+                        <div class="status-badge">
+                            <i class="fas fa-check-circle"></i>
+                            Đã xác nhận
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Card -->
+                <div class="order-card">
+                    <div class="order-body">
+                        <!-- Customer Information -->
+                        <div class="info-section">
+                            <div class="info-grid">
+                                <!-- Customer Details -->
+                                <div class="info-column">
+                                    <div class="info-item">
+                                        <div class="info-icon">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div class="info-content">
+                                            <span class="info-label">Khách hàng</span>
+                                            <span class="info-value">@Model.CustomerName</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="info-item">
+                                        <div class="info-icon">
+                                            <i class="fas fa-phone"></i>
+                                        </div>
+                                        <div class="info-content">
+                                            <span class="info-label">Số điện thoại</span>
+                                            <span class="info-value">@Model.Phone</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="info-item">
+                                        <div class="info-icon">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                        </div>
+                                        <div class="info-content">
+                                            <span class="info-label">Địa chỉ</span>
+                                            <span class="info-value">@Model.Address</span>
+                                        </div>
+                                    </div>
+
+                                    @if (!string.IsNullOrEmpty(Model.Ward))
+                                    {
+                                        <div class="info-item">
+                                            <div class="info-icon">
+                                                <i class="fas fa-map-pin"></i>
+                                            </div>
+                                            <div class="info-content">
+                                                <span class="info-label">Phường/Xã</span>
+                                                <span class="info-value">@Model.Ward</span>
+                                            </div>
+                                        </div>
+                                    }
+
+                                    @if (!string.IsNullOrEmpty(Model.District))
+                                    {
+                                        <div class="info-item">
+                                            <div class="info-icon">
+                                                <i class="fas fa-city"></i>
+                                            </div>
+                                            <div class="info-content">
+                                                <span class="info-label">Quận/Huyện</span>
+                                                <span class="info-value">@Model.District</span>
+                                            </div>
+                                        </div>
+                                    }
+
+                                    @if (!string.IsNullOrEmpty(Model.Province))
+                                    {
+                                        <div class="info-item">
+                                            <div class="info-icon">
+                                                <i class="fas fa-globe-asia"></i>
+                                            </div>
+                                            <div class="info-content">
+                                                <span class="info-label">Tỉnh/Thành phố</span>
+                                                <span class="info-value">@Model.Province</span>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+
+                                <!-- Order Details -->
+                                <div class="info-column">
+                                    <div class="info-item">
+                                        <div class="info-icon">
+                                            <i class="fas fa-calendar-alt"></i>
+                                        </div>
+                                        <div class="info-content">
+                                            <span class="info-label">Ngày đặt hàng</span>
+                                            <span class="info-value">@Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="info-item">
+                                        <div class="info-icon">
+                                            <i class="fas fa-credit-card"></i>
+                                        </div>
+                                        <div class="info-content">
+                                            <span class="info-label">Phương thức thanh toán</span>
+                                            <span class="info-value">@Model.PaymentMethod</span>
+                                        </div>
+                                    </div>
+
+                                    @if (!string.IsNullOrEmpty(Model.Note))
+                                    {
+                                        <div class="info-item">
+                                            <div class="info-icon">
+                                                <i class="fas fa-sticky-note"></i>
+                                            </div>
+                                            <div class="info-content">
+                                                <span class="info-label">Ghi chú</span>
+                                                <span class="info-value">@Model.Note</span>
+                                            </div>
+                                        </div>
+                                    }
+
+                                    <!-- Order Summary -->
+                                    <div class="order-summary">
+                                        <p class="summary-text">
+                                            <i class="fas fa-shopping-bag"></i>
+                                            Tổng số sản phẩm: @Model.Items.Sum(i => i.Quantity) món
+                                        </p>
+                                        <p class="summary-text">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                            Tổng giá trị: @Model.Items.Sum(i => i.Price * i.Quantity).ToString("N0") ₫
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Products Section -->
+                        <div class="products-section">
+                            <h5 class="section-title">
+                                <i class="fas fa-shopping-cart"></i>
+                                Sản phẩm đã mua
+                            </h5>
+
+                            <div class="products-table">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Sản phẩm</th>
+                                                <th class="text-center">Số lượng</th>
+                                                <th class="text-end">Đơn giá</th>
+                                                <th class="text-end">Thành tiền</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model.Items)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        <div class="product-info">
+                                                            <img src="@(item.Product.ImageUrl ?? "/images/product-placeholder.jpg")"
+                                                                 alt="@item.Product.Name"
+                                                                 class="product-image"
+                                                                 onerror="this.src='/images/product-placeholder.jpg'" />
+                                                            <div class="product-details">
+                                                                <h6>@item.Product.Name</h6>
+                                                                <small>Mã SP: #@item.Product.Id</small>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <span class="quantity-badge">
+                                                            <i class="fas fa-times"></i>
+                                                            @item.Quantity
+                                                        </span>
+                                                    </td>
+                                                    <td class="text-end price-cell">
+                                                        @item.Price.ToString("N0") ₫
+                                                    </td>
+                                                    <td class="text-end total-cell">
+                                                        @((item.Price * item.Quantity).ToString("N0")) ₫
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th colspan="3" class="text-end">
+                                                    <i class="fas fa-calculator me-2"></i>
+                                                    Tổng cộng:
+                                                </th>
+                                                <th class="text-end grand-total">
+                                                    @Model.Items.Sum(i => i.Price * i.Quantity).ToString("N0") ₫
+                                                </th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Footer -->
+                    <div class="order-footer">
+                        <div class="order-summary">
+                            <p class="summary-text">
+                                <i class="fas fa-shield-alt"></i>
+                                Đơn hàng được bảo vệ bởi chính sách đổi trả của PetCareVN
+                            </p>
+                        </div>
+
+                        <div class="action-buttons">
+                            <a class="btn-custom btn-back" asp-action="MyOrders">
+                                <i class="fas fa-arrow-left"></i>
+                                Quay lại
+                            </a>
+                            <button class="btn-custom btn-print" onclick="window.print()">
+                                <i class="fas fa-print"></i>
+                                In đơn hàng
+                            </button>
+                            <button class="btn-custom btn-download" onclick="downloadOrder()">
+                                <i class="fas fa-download"></i>
+                                Tải PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Add smooth animations on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animate info items
+        const infoItems = document.querySelectorAll('.info-item');
+        infoItems.forEach((item, index) => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                item.style.transition = 'all 0.6s ease';
+                item.style.opacity = '1';
+                item.style.transform = 'translateY(0)';
+            }, index * 100);
+        });
+
+        // Animate table rows
+        const tableRows = document.querySelectorAll('tbody tr');
+        tableRows.forEach((row, index) => {
+            row.style.opacity = '0';
+            row.style.transform = 'translateX(-20px)';
+            setTimeout(() => {
+                row.style.transition = 'all 0.6s ease';
+                row.style.opacity = '1';
+                row.style.transform = 'translateX(0)';
+            }, 500 + (index * 100));
+        });
+    });
+
+    // Download order as PDF (placeholder function)
+    function downloadOrder() {
+        // Show loading state
+        const btn = event.target.closest('.btn-download');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang tạo PDF...';
+        btn.disabled = true;
+
+        // Simulate PDF generation
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-check"></i> Đã tải xuống!';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 2000);
+        }, 2000);
+
+        // Here you would implement actual PDF generation
+        // For example, using jsPDF or sending request to server
+    }
+
+    // Add print-specific styling
+    window.addEventListener('beforeprint', function() {
+        document.body.classList.add('printing');
+    });
+
+    window.addEventListener('afterprint', function() {
+        document.body.classList.remove('printing');
+    });
+</script>

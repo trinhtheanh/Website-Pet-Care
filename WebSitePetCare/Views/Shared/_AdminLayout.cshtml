@@ -1,0 +1,408 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary-color: #f8fafc;
+            --accent-color: #fbbf24;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --sidebar-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --sidebar-hover: rgba(255, 255, 255, 0.1);
+            --sidebar-active: rgba(255, 255, 255, 0.2);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+            .admin-title i {
+                font-size: 1.75rem;
+                color: var(--accent-color);
+                filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+            }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+            .admin-user:hover {
+                background: rgba(255, 255, 255, 0.15);
+                transform: translateY(-1px);
+            }
+
+            .admin-user span {
+                font-weight: 500;
+                font-size: 0.9rem;
+            }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+            .admin-avatar:hover {
+                transform: scale(1.05);
+            }
+
+        /* Layout Container */
+        .admin-container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+            gap: 0;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            background: var(--sidebar-bg);
+            width: 280px;
+            min-height: calc(100vh - 80px);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 80px;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+
+        .nav-section {
+            margin: 2rem 0 1rem 0;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 0 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            position: relative;
+        }
+
+            .nav-section::after {
+                content: '';
+                position: absolute;
+                bottom: -0.5rem;
+                left: 2rem;
+                right: 2rem;
+                height: 1px;
+                background: linear-gradient(90deg, rgba(255,255,255,0.3) 0%, transparent 100%);
+            }
+
+            .nav-section:first-child {
+                margin-top: 0;
+            }
+
+        .sidebar .nav {
+            padding: 0;
+        }
+
+        .sidebar .nav-item {
+            margin: 0.25rem 1rem;
+        }
+
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 0.25rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .sidebar .nav-link::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+                transition: left 0.5s ease;
+            }
+
+            .sidebar .nav-link:hover::before {
+                left: 100%;
+            }
+
+            .sidebar .nav-link:hover {
+                background: var(--sidebar-hover);
+                color: white;
+                transform: translateX(5px);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            }
+
+            .sidebar .nav-link.active {
+                background: var(--sidebar-active);
+                color: white;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                border-left: 4px solid var(--accent-color);
+            }
+
+            .sidebar .nav-link i {
+                width: 20px;
+                text-align: center;
+                font-size: 1.1rem;
+            }
+
+        /* Logout Form Styling */
+        .logout-form {
+            margin: 0.25rem 1rem;
+        }
+
+            .logout-form .nav-link {
+                background: none;
+                border: none;
+                width: 100%;
+                text-align: left;
+                cursor: pointer;
+            }
+
+                .logout-form .nav-link:hover {
+                    background: rgba(220, 38, 38, 0.1);
+                    color: #fca5a5;
+                }
+
+        /* Main Content */
+        .admin-main {
+            flex: 1;
+            background: white;
+            margin: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .admin-main::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            }
+
+        /* Responsive Design */
+        
+
+
+        /* Scrollbar Styling */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+
+            .sidebar::-webkit-scrollbar-thumb:hover {
+                background: rgba(255, 255, 255, 0.5);
+            }
+
+        /* Animation for page load */
+        .admin-main {
+            animation: slideInUp 0.5s ease-out;
+        }
+
+    
+
+        /* Hover effects for better UX */
+        .sidebar .nav-link {
+            position: relative;
+        }
+
+            .sidebar .nav-link:hover {
+                background: var(--sidebar-hover);
+            }
+
+            .sidebar .nav-link.active::after {
+                content: '';
+                position: absolute;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 4px;
+                height: 60%;
+                background: var(--accent-color);
+                border-radius: 2px 0 0 2px;
+            }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="admin-title">
+            <i class="fas fa-shield-cat"></i>
+            <span>Quản trị PetCare</span>
+        </div>
+        <div class="admin-user">
+            <span>Xin chào, Admin</span>
+            <img src="~/images/admin-avatar.png" class="admin-avatar" alt="Admin"
+                 onerror="this.src='https://ui-avatars.com/api/?name=Admin&background=fbbf24&color=1e293b&bold=true';" />
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="nav-section">Quản lý hệ thống</div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "DashBoard" ? "active" : "")"
+                       href="/DashBoard/Index">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Products" ? "active" : "")"
+                       href="/Products/Index">
+                        <i class="fas fa-box-open"></i>
+                        <span>Sản phẩm</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "PetCareGuide" ? "active" : "")"
+                       href="/PetCareGuide/Index">
+                        <i class="fas fa-book"></i>
+                        <span>Hướng dẫn</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "CustomerAccounts" ? "active" : "")"
+                       href="/CustomerAccounts/Index">
+                        <i class="fas fa-users"></i>
+                        <span>Khách hàng</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Orders" ? "active" : "")"
+                       href="/Orders/Index">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Đơn hàng</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Comment" ? "active" : "")"
+                       href="/Comment/Manage">
+                        <i class="fas fa-comments"></i>
+                        <span>Bình luận</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section">Báo cáo & Thống kê</div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Orders/RevenueReport">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Báo cáo doanh thu</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-section">Tài khoản</div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Identity/Account/Manage">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Hồ sơ</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/">
+                        <i class="fas fa-home"></i>
+                        <span>Quay về trang chủ</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <form asp-area="Identity" asp-page="/Account/Logout" method="post" class="logout-form">
+                        <button type="submit" class="nav-link">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Đăng xuất</span>
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main content -->
+        <main class="admin-main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

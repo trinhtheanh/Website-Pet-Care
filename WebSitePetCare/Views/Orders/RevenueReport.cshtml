@@ -1,0 +1,58 @@
+﻿@model WebSitePetCare.Models.RevenueReportViewModel
+@{
+    Layout = "_AdminLayout";
+}
+
+<h2>Báo cáo doanh thu theo tháng</h2>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-auto">
+        <select name="month" class="form-select">
+            @for (int m = 1; m <= 12; m++)
+            {
+                <option value="@m" selected="@(m == Model.Month ? "selected" : null)">Tháng @m</option>
+
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <select name="year" class="form-select">
+            @foreach (var y in Model.AvailableYears)
+            {
+                <option value="@y" selected="@(y == Model.Year ? "selected" : null)">@y</option>
+
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Lọc</button>
+    </div>
+</form>
+
+<div class="alert alert-info">
+    <strong>Tổng doanh thu tháng @Model.Month/@Model.Year:</strong>
+    <span class="text-success">@Model.TotalRevenue.ToString("N0") VNĐ</span>
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã đơn</th>
+            <th>Khách hàng</th>
+            <th>Ngày đặt</th>
+            <th>Tổng tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model.Orders)
+        {
+            <tr>
+                <td>@order.Id</td>
+                <td>@order.CustomerName</td>
+                <td>@order.OrderDate.ToString("dd/MM/yyyy")</td>
+                <td>@(order.Items != null ? order.Items.Sum(i => i.Price * i.Quantity).ToString("N0") : "0") VNĐ</td>
+
+            </tr>
+        }
+    </tbody>
+</table>

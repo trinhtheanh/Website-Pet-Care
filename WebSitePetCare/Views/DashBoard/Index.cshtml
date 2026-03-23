@@ -1,0 +1,603 @@
+﻿@{
+    Layout = "_AdminLayout";
+}
+@model WebSitePetCare.Models.DashboardViewModel
+
+<div class="dashboard-container">
+    <!-- Header Section -->
+    <div class="dashboard-header">
+        <div class="header-content">
+            <h1 class="dashboard-title">
+                <i class="fas fa-chart-line me-3"></i>
+                Bảng điều khiển quản trị
+            </h1>
+            <p class="dashboard-subtitle">Tổng quan hệ thống PetCare</p>
+        </div>
+        <div class="header-actions">
+            <div class="date-info">
+                <i class="fas fa-calendar-alt me-2"></i>
+                <span id="currentDate"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards Grid -->
+    <div class="stats-grid">
+        <!-- Products Card -->
+        <div class="stat-card products-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-background">
+                <div class="card-icon">
+                    <i class="fas fa-box-open"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Sản phẩm</h3>
+                        <div class="card-badge">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">@Model.TotalProducts</div>
+                    <div class="card-description">Tổng số sản phẩm</div>
+                    <div class="card-progress">
+                        <div class="progress-bar" style="width: 85%"></div>
+                    </div>
+                </div>
+                <a href="/Products/Index" class="card-action">
+                    <span>Quản lý</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Guides Card -->
+        <div class="stat-card guides-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-background">
+                <div class="card-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Hướng dẫn</h3>
+                        <div class="card-badge">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">@Model.TotalGuides</div>
+                    <div class="card-description">Bài hướng dẫn</div>
+                    <div class="card-progress">
+                        <div class="progress-bar" style="width: 70%"></div>
+                    </div>
+                </div>
+                <a href="/PetCareGuide/Index" class="card-action">
+                    <span>Quản lý</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Customers Card -->
+        <div class="stat-card customers-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="card-background">
+                <div class="card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Khách hàng</h3>
+                        <div class="card-badge">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">@Model.TotalCustomers</div>
+                    <div class="card-description">Tổng khách hàng</div>
+                    <div class="card-progress">
+                        <div class="progress-bar" style="width: 92%"></div>
+                    </div>
+                </div>
+                <a href="/CustomerAccounts/Index" class="card-action">
+                    <span>Quản lý</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Orders Card -->
+        <div class="stat-card orders-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="card-background">
+                <div class="card-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Đơn hàng</h3>
+                        <div class="card-badge">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">@Model.TotalOrders</div>
+                    <div class="card-description">Tổng đơn hàng</div>
+                    <div class="card-progress">
+                        <div class="progress-bar" style="width: 78%"></div>
+                    </div>
+                </div>
+                <a href="/Orders/Index" class="card-action">
+                    <span>Quản lý</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Ordered Products Card -->
+        <div class="stat-card ordered-products-card" data-aos="fade-up" data-aos-delay="500">
+            <div class="card-background">
+                <div class="card-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Sản phẩm đã bán</h3>
+                        <div class="card-badge">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">@Model.TotalOrderedProducts</div>
+                    <div class="card-description">Số lượng đã bán</div>
+                    <div class="card-progress">
+                        <div class="progress-bar" style="width: 65%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revenue Card -->
+        <div class="stat-card revenue-card" data-aos="fade-up" data-aos-delay="600">
+            <div class="card-background">
+                <div class="card-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Doanh thu</h3>
+                        <div class="card-badge revenue-badge">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                    </div>
+                    <div class="card-value revenue-value">@Model.TotalRevenue.ToString("C0")</div>
+                    <div class="card-description">Tổng doanh thu</div>
+                    <div class="card-progress">
+                        <div class="progress-bar" style="width: 95%"></div>
+                    </div>
+                </div>
+                <a href="/Orders/RevenueReport" class="card-action">
+                    <span>Báo cáo</span>
+                    <i class="fas fa-chart-line"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Section -->
+    <div class="quick-actions" data-aos="fade-up" data-aos-delay="700">
+        <h2 class="section-title">
+            <i class="fas fa-bolt me-2"></i>
+            Thao tác nhanh
+        </h2>
+        <div class="actions-grid">
+            <a href="/Products/Create" class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-plus"></i>
+                </div>
+                <span>Thêm sản phẩm</span>
+            </a>
+            <a href="/PetCareGuide/Create" class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <span>Tạo hướng dẫn</span>
+            </a>
+            <a href="/Orders/Index" class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-list"></i>
+                </div>
+                <span>Xem đơn hàng</span>
+            </a>
+            <a href="/Comment/Manage" class="action-item">
+                <div class="action-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <span>Quản lý bình luận</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .dashboard-container {
+        padding: 2rem;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+    }
+
+    /* Header Styles */
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3rem;
+        padding: 2rem;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .dashboard-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+    .dashboard-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .dashboard-subtitle {
+        color: #64748b;
+        font-size: 1.1rem;
+        margin: 0.5rem 0 0 0;
+        font-weight: 500;
+    }
+
+    .date-info {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 500;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    /* Stat Cards */
+    .stat-card {
+        position: relative;
+        height: 280px;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+    .card-background {
+        position: relative;
+        height: 100%;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: white;
+        overflow: hidden;
+    }
+
+    /* Card Specific Backgrounds */
+    .products-card .card-background {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .guides-card .card-background {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .customers-card .card-background {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .orders-card .card-background {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    }
+
+    .ordered-products-card .card-background {
+        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    }
+
+    .revenue-card .card-background {
+        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        color: #2d3748;
+    }
+
+    /* Card Icon */
+    .card-icon {
+        position: absolute;
+        top: -20px;
+        right: -20px;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        opacity: 0.3;
+    }
+
+    /* Card Header */
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+    }
+
+    .card-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin: 0;
+        opacity: 0.9;
+    }
+
+    .card-badge {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.5rem;
+        border-radius: 10px;
+        font-size: 0.9rem;
+    }
+
+    .revenue-badge {
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+    /* Card Value */
+    .card-value {
+        font-size: 3rem;
+        font-weight: 700;
+        margin: 1rem 0;
+        line-height: 1;
+    }
+
+    .revenue-value {
+        font-size: 2.2rem;
+    }
+
+    .card-description {
+        font-size: 1rem;
+        opacity: 0.8;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Progress Bar */
+    .card-progress {
+        width: 100%;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 3px;
+        overflow: hidden;
+        margin-bottom: 1rem;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 3px;
+        transition: width 2s ease-in-out;
+    }
+
+    /* Card Action */
+    .card-action {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 1rem;
+        border-radius: 12px;
+        text-decoration: none;
+        color: inherit;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+    }
+
+        .card-action:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: inherit;
+            transform: translateX(5px);
+        }
+
+    .revenue-card .card-action {
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+        .revenue-card .card-action:hover {
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+    /* Quick Actions */
+    .quick-actions {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .actions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .action-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 1rem;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        border-radius: 15px;
+        text-decoration: none;
+        color: #4a5568;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+
+        .action-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+    .action-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: white;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .action-item:hover .action-icon {
+        transform: scale(1.1);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+
+ 
+
+   
+
+    /* Animation Classes */
+    [data-aos] {
+        opacity: 0;
+        transition: opacity 0.6s ease-in-out;
+    }
+
+        [data-aos].aos-animate {
+            opacity: 1;
+        }
+</style>
+
+@section Scripts {
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Update current date
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+            document.getElementById('currentDate').textContent =
+                now.toLocaleDateString('vi-VN', options);
+        }
+
+        // Animate progress bars on load
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach((bar, index) => {
+                setTimeout(() => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                }, index * 200);
+            });
+        }
+
+        // Animate counter numbers
+        function animateCounters() {
+            const counters = document.querySelectorAll('.card-value');
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent.replace(/[^\d]/g, ''));
+                if (isNaN(target)) return;
+
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+
+                    if (counter.classList.contains('revenue-value')) {
+                        counter.textContent = new Intl.NumberFormat('vi-VN', {
+                            style: 'currency',
+                            currency: 'VND'
+                        }).format(current);
+                    } else {
+                        counter.textContent = Math.floor(current).toLocaleString('vi-VN');
+                    }
+                }, 50);
+            });
+        }
+
+        // Enhanced hover effects
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.zIndex = '1';
+            });
+        });
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrentDate();
+            setTimeout(animateProgressBars, 500);
+            setTimeout(animateCounters, 1000);
+        });
+
+        // Update date every minute
+        setInterval(updateCurrentDate, 60000);
+    </script>
+}

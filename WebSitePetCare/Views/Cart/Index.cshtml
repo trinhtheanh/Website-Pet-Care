@@ -1,0 +1,87 @@
+﻿@model List<WebSitePetCare.Models.CartItem>
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<h2>🛒 Giỏ hàng của bạn</h2>
+
+@if (!Model.Any())
+{
+    <p>Giỏ hàng đang trống.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Ảnh</th>
+                <th>Tên</th>
+                <th>Giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr data-id="@item.ProductId">
+                    <td><img src="@item.ImageUrl" width="60" /></td>
+                    <td>@item.ProductName</td>
+                    <td>@item.Price.ToString("N0") VNĐ</td>
+                    <td>
+                        <div class="input-group" style="width:130px">
+                            <button class="btn btn-outline-secondary btn-decrease" type="button">−</button>
+                            <input type="text" class="form-control text-center quantity-input" value="@item.Quantity" readonly />
+                            <button class="btn btn-outline-secondary btn-increase" type="button">+</button>
+                        </div>
+                    </td>
+                    <td class="total-price">@item.TotalPrice.ToString("N0") VNĐ</td>
+                    <td>
+                        <a asp-action="Remove" asp-route-id="@item.ProductId" class="btn btn-sm btn-danger">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="text-end mb-3">
+        <h4>Tổng cộng: <strong id="cart-total">@ViewBag.CartTotal.ToString("N0") VNĐ</strong></h4>
+    </div>
+
+    <form asp-action="Checkout" method="post" class="text-end">
+        <button type="submit" class="btn btn-primary">💳 Thanh toán</button>
+    </form>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            function updateQuantity(id, quantity) {
+                $.post('/Cart/UpdateQuantity', { id: id, quantity: quantity }, function () {
+                    location.reload();
+                });
+            }
+
+            $('.btn-increase').click(function () {
+                var row = $(this).closest('tr');
+                var input = row.find('.quantity-input');
+                var current = parseInt(input.val());
+                var id = row.data('id');
+                input.val(current + 1);
+                updateQuantity(id, current + 1);
+            });
+
+            $('.btn-decrease').click(function () {
+                var row = $(this).closest('tr');
+                var input = row.find('.quantity-input');
+                var current = parseInt(input.val());
+                var id = row.data('id');
+                if (current > 1) {
+                    input.val(current - 1);
+                    updateQuantity(id, current - 1);
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,17 @@
+﻿@model WebSitePetCare.Models.ApplicationUser
+@{
+    ViewData["Title"] = "Xoá tài khoản khách";
+}
+
+<h2>Bạn có chắc chắn muốn xoá tài khoản này?</h2>
+
+<div>
+    <strong>Email:</strong> @Model.Email <br />
+    <strong>UserName:</strong> @Model.UserName
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Xác nhận xoá</button>
+    <a asp-action="Index" class="btn btn-secondary">Huỷ</a>
+</form>

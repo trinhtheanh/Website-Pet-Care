@@ -1,0 +1,93 @@
+﻿    @model IEnumerable<WebSitePetCare.Models.PetCareGuide>
+@{
+    Layout = "_AdminLayout";
+}
+
+    <div class="container mt-4">
+        <h2 class="text-primary mb-3">Danh sách bài hướng dẫn</h2>
+
+        <!-- Nút thêm bài hướng dẫn -->
+        <a asp-action="Add" class="btn btn-success bg-secondary text-white mb-3">
+            <i class="fas fa-plus"></i> Thêm bài hướng dẫn
+        </a>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered text-center align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Tiêu đề</th>
+                        <th>Danh mục</th>
+                        <th>Nội dung</th>
+                        <th>Hình ảnh</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var guide in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@guide.Title</td>
+                            <td class="text-primary">@guide.Category?.Name</td>
+
+                            <!-- Hiển thị nội dung với nút "Đọc thêm" -->
+                            <td class="text-muted" style="max-width: 250px; overflow: hidden;">
+                            <span id="short-content-@guide.Id">
+                                @Html.Raw(guide.Content.Length > 100 ? guide.Content.Substring(0, 100) + "..." : guide.Content)
+                            </span>
+
+                                <span id="full-content-@guide.Id" style="display: none;">
+                                    @Html.Raw(guide.Content)
+                                </span>
+                                @if (guide.Content.Length > 100)
+                                {
+                                    <button class="btn btn-link p-0" onclick="toggleContent(@guide.Id)">Đọc thêm</button>
+                                }
+                            </td>
+
+                            <!-- Hiển thị hình ảnh -->
+                            <td>
+                                @if (!string.IsNullOrEmpty(guide.ImageUrl))
+                                {
+                                    <img src="@guide.ImageUrl" alt="Guide Image" class="rounded" style="width: 70px; height: 70px; object-fit: cover;">
+                                }
+                                else
+                                {
+                                    <span class="text-secondary">Không có ảnh</span>
+                                }
+                            </td>
+
+                            <!-- Nút thao tác -->
+                            <td>
+                                <a asp-action="Display" asp-route-id="@guide.Id" class="btn btn-sm bg-dark text-white">
+                                    <i class="fas fa-eye"></i> Xem
+                                </a>
+                                <a asp-action="Update" asp-route-id="@guide.Id" class="btn btn-sm bg-warning text-white">
+                                    <i class="fas fa-edit"></i> Sửa
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@guide.Id" class="btn btn-sm bg-danger text-white" onclick="return confirm('Bạn có chắc muốn xóa bài này?');">
+                                    <i class="fas fa-trash"></i> Xóa
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script>
+            function toggleContent(id) {
+                var shortContent = document.getElementById("short-content-" + id);
+                var fullContent = document.getElementById("full-content-" + id);
+
+                if (fullContent.style.display === "none") {
+                    fullContent.style.display = "inline";
+                    shortContent.style.display = "none";
+                } else {
+                    fullContent.style.display = "none";
+                    shortContent.style.display = "inline";
+                }
+            }
+        </script>
+    }
